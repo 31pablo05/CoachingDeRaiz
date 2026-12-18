@@ -21,19 +21,22 @@ const Hero = () => (
   >
     <div className="container-custom relative grid flex-1 grid-cols-1 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] lg:gap-14 xl:gap-20">
       <div className="relative flex items-end justify-center pt-3 [mask-image:linear-gradient(to_bottom,black_82%,transparent)] lg:[mask-image:none] motion-safe:animate-slide-up motion-safe:[animation-duration:1000ms] motion-safe:[animation-fill-mode:both] md:pt-6 lg:self-stretch lg:pt-0 lg:motion-safe:[animation-delay:250ms]">
-        <img
-          src="/imagenes/luhero.png"
-          alt="Lucía Vallejo, coach ontológica empresarial"
-          width="1080"
-          height="1920"
-          loading="eager"
-          decoding="async"
-          fetchpriority="high"
-          className="relative block h-[min(44svh,400px)] w-auto max-w-full object-contain object-bottom drop-shadow-[0_24px_36px_rgb(var(--color-bosque-darker)/0.14)] md:h-[min(48svh,520px)] lg:h-[calc(100svh-var(--nav-height)-1.5rem)] lg:max-h-[860px] lg:min-h-[560px] lg:translate-y-[1.8%]"
-        />
+        <picture>
+          <source media="(max-width: 767px)" srcSet="/imagenes/luhero-mobile.webp" width="560" height="946" />
+          <img
+            src="/imagenes/luhero.webp"
+            alt="Lucía Vallejo, coach ontológica empresarial"
+            width="1016"
+            height="1716"
+            loading="eager"
+            decoding="async"
+            fetchpriority="high"
+            className="relative block h-[min(44svh,400px)] w-auto max-w-full object-contain object-bottom drop-shadow-[0_24px_36px_rgb(var(--color-bosque-darker)/0.14)] md:h-[min(48svh,520px)] lg:h-[calc(100svh-var(--nav-height)-1.5rem)] lg:max-h-[860px] lg:min-h-[560px] lg:translate-y-[1.8%]"
+          />
+        </picture>
       </div>
 
-      <div className="pb-14 pt-4 motion-safe:animate-slide-up motion-safe:[animation-duration:900ms] motion-safe:[animation-fill-mode:both] md:pb-16 md:pt-8 lg:self-center lg:py-16">
+      <div className="hero-copy pb-14 pt-4 motion-safe:animate-slide-up motion-safe:[animation-duration:900ms] motion-safe:[animation-fill-mode:both] md:pb-16 md:pt-8 lg:self-center lg:py-16">
         <p className="eyebrow">Coaching de Raíz · Lucía Vallejo</p>
         <h1
           id="inicio-titulo"
@@ -41,7 +44,7 @@ const Hero = () => (
         >
           Para florecer, primero hay que enraizar.
         </h1>
-        <p className="mt-4 max-w-xl font-heading text-xl font-medium italic leading-snug text-bosque md:mt-6 md:text-2xl">
+        <p className="hero-sub mt-4 max-w-xl font-heading text-xl font-medium italic leading-snug text-bosque md:mt-6 md:text-2xl">
           Coaching ontológico para líderes, equipos y organizaciones.
         </p>
 
@@ -54,7 +57,7 @@ const Hero = () => (
           ))}
         </ul>
 
-        <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:gap-4 md:mt-10">
+        <div id="hero-ctas" className="hero-ctas mt-8 flex flex-col gap-3 sm:flex-row sm:gap-4 md:mt-10">
           <a
             href={WHATSAPP_URL}
             target="_blank"

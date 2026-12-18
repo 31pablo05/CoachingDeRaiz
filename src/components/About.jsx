@@ -7,7 +7,7 @@ const paragraphs = [
 ];
 
 const credentials = [
-  'Coach ontológico empresarial',
+  'Coach ontológica empresarial',
   'Ingeniera Civil',
   'Especialista en Gestión de Proyectos (UBA)',
   'Consultora PMO',
@@ -31,7 +31,7 @@ const About = () => (
     <div className="container-custom grid items-start gap-8 md:gap-10 lg:grid-cols-2 lg:items-center lg:gap-16">
       <img
         src="/imagenes/lucia-hero.jpg"
-        alt="Lucía Vallejo"
+        alt="Lucía Vallejo, coach ontológica empresarial, en su espacio de trabajo"
         width="849"
         height="1036"
         loading="lazy"

@@ -149,7 +149,7 @@ const Navbar = () => {
           >
             {logoOk && (
               <img
-                src="/logos/logocoaching.svg"
+                src="/logos/logo-112.webp"
                 alt=""
                 width="56"
                 height="56"

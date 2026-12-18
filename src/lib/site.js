@@ -15,8 +15,10 @@ export const CONTACT = {
   email: 'luciavallejo@coachingderaiz.com',
   instagramUrl: 'https://www.instagram.com/coachingderaiz/',
   instagramHandle: '@coachingderaiz',
-  location: 'CABA y zona norte',
-  locationDetail: 'Buenos Aires, Argentina',
+  linkedinUrl: 'https://www.linkedin.com/in/luc%C3%ADavallejo/',
+  linkedinLabel: 'Lucía Vallejo',
+  location: 'Buenos Aires',
+  locationDetail: 'Presencial y virtual',
 };
 
 export const NAV_LINKS = [

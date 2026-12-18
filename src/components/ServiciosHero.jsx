@@ -1,23 +1,9 @@
-import React, { useRef } from 'react';
+import React from 'react';
 import { WHATSAPP_URL } from '../lib/site';
 
 const ServiciosHero = () => {
-  const sectionRef = useRef(null);
-
-  const goToNext = () => {
-    const current = sectionRef.current;
-    if (!current) return;
-
-    const navHeight = document.querySelector('header')?.offsetHeight ?? 0;
-    const top = current.getBoundingClientRect().bottom + window.scrollY - navHeight;
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-    window.scrollTo({ top, behavior: reduce ? 'auto' : 'smooth' });
-  };
-
   return (
     <section
-      ref={sectionRef}
       aria-label="Experiencias e intervenciones para organizaciones"
       className="relative flex flex-col bg-gradient-to-br from-bosque via-bosque-dark to-bosque-darker text-crema lg:min-h-svh"
     >
@@ -41,7 +27,7 @@ const ServiciosHero = () => {
             <figcaption className="absolute inset-x-3 bottom-3 z-10 rounded-[18px] bg-crema px-4 py-3 shadow-soft lg:inset-x-auto lg:-left-3 lg:bottom-2 lg:max-w-xs lg:rounded-[20px] lg:px-5 lg:py-4">
               <p className="font-heading text-lg font-semibold leading-tight text-tinta">Lucía Vallejo</p>
               <p className="mt-1 text-xs leading-snug text-tinta-soft">
-                Coach ontológico empresarial · Project Manager · Ingeniera Civil
+                Coach ontológica empresarial · Project Manager · Ingeniera Civil
               </p>
             </figcaption>
           </figure>
@@ -57,7 +43,7 @@ const ServiciosHero = () => {
               Diseño experiencias a partir de lo que cada organización necesita mover.
             </p>
             <p className="mt-4 max-w-xl text-base leading-relaxed text-crema/75">
-              Acompaño a líderes y equipos en procesos de transformación, integrando estructura, estrategia y humanidad para lograr resultados sostenibles y culturas más saludables.
+              Trabajo con equipos directivos, mandos medios y áreas en proceso de cambio, con propuestas diseñadas para cada contexto.
             </p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
               <a
@@ -73,10 +59,6 @@ const ServiciosHero = () => {
                 Ver formatos
               </a>
             </div>
-            <p className="mt-4 flex items-center gap-2 text-sm text-crema/70">
-              <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-terracota" aria-hidden="true" />
-              Contanos tu desafío
-            </p>
           </div>
         </div>
 

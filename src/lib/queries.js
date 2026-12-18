@@ -23,9 +23,24 @@ export const POST_BY_SLUG_QUERY = `
     category,
     readTime,
     publishedAt,
+    _updatedAt,
     body,
     seoTitle,
     seoDescription
+  }
+`
+
+// Últimos 3 artículos (bloque "Del blog" de la home)
+export const LATEST_POSTS_QUERY = `
+  *[_type == "post"] | order(publishedAt desc) [0...3] {
+    _id,
+    title,
+    slug,
+    excerpt,
+    mainImage,
+    category,
+    readTime,
+    publishedAt
   }
 `
 

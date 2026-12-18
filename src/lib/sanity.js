@@ -1,19 +1,16 @@
 import { createClient } from '@sanity/client'
-import imageUrlBuilder from '@sanity/image-url'
+import { createImageUrlBuilder } from '@sanity/image-url'
 
-// ============================================
-// REEMPLAZAR CON LOS DATOS DEL PROYECTO SANITY
-// Project ID: Pedirle a Lucía el ID del proyecto
-// Dataset: normalmente es "production"
-// ============================================
+// Cliente de Sanity (blog de Lucía). Los posts se leen en el build:
+// cada vez que Lucía publica, Vercel vuelve a generar el sitio.
 export const sanityClient = createClient({
-  projectId: 'gt2hwif0',                    // ← Project ID de Coaching de Raíz
-  dataset: 'production',                    // ← REEMPLAZAR si el dataset tiene otro nombre
+  projectId: 'gt2hwif0',
+  dataset: 'production',
   useCdn: true,
   apiVersion: '2024-01-01',
 })
 
-const builder = imageUrlBuilder(sanityClient)
+const builder = createImageUrlBuilder(sanityClient)
 
 export function urlFor(source) {
   return builder.image(source)

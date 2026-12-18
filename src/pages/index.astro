@@ -9,6 +9,7 @@ import Formatos from '../components/Formatos.jsx';
 import Casos from '../components/Casos.jsx';
 import WhatIsCoaching from '../components/WhatIsCoaching.jsx';
 import About from '../components/About.jsx';
+import BlogPreview from '../components/BlogPreview.astro';
 import Contact from '../components/Contact.jsx';
 import Footer from '../components/Footer.jsx';
 import WhatsAppFloat from '../components/WhatsAppFloat.jsx';
@@ -23,7 +24,7 @@ const schema = {
 ---
 
 <BaseLayout
-  title="Coaching de Raíz | Lucía Vallejo - Coach Ontológica Empresarial Buenos Aires"
+  title="Coaching ontológico empresarial en Buenos Aires | Coaching de Raíz"
   description="Coaching ontológico empresarial en Buenos Aires: coaching ejecutivo, coaching de equipos y transformación organizacional a medida, por Lucía Vallejo."
   canonical="/"
   keywords="coaching ontológico empresarial Buenos Aires, coaching ejecutivo, coaching de equipos, transformación organizacional, Lucía Vallejo"
@@ -31,17 +32,20 @@ const schema = {
 >
   <Navbar client:load />
   <main>
-    <Hero client:load />
-    <About client:visible />
+    <!-- Secciones sin interacción: se generan como HTML puro, sin JavaScript -->
+    <Hero />
+    <About />
     <section id="servicios">
-      <ServiciosHero client:load />
-      <ServiciosContenido client:visible />
+      <ServiciosHero />
+      <ServiciosContenido />
     </section>
-    <Formatos client:visible />
-    <Casos client:visible />
-    <WhatIsCoaching client:visible />
+    <Formatos />
+    <Casos />
+    <WhatIsCoaching />
+    <BlogPreview />
+    <!-- Interactivos: formulario, menú y botón flotante -->
     <Contact client:visible />
   </main>
-  <Footer client:load />
+  <Footer />
   <WhatsAppFloat client:load />
 </BaseLayout>

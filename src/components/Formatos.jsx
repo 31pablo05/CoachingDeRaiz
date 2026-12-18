@@ -27,7 +27,7 @@ const stepTones = [
   'bg-bosque text-crema',
   'bg-bosque text-crema',
   'bg-terracota text-white',
-  'bg-naranja text-white',
+  'bg-terracota-dark text-white',
 ];
 
 const roomItems = [
@@ -102,7 +102,7 @@ const formats = [
     title: 'Programa de coaching',
     text: 'Para acompañar un proceso de desarrollo de equipos y/o líderes.',
     detail: 'Varias instancias.',
-    tone: 'bg-terracota text-white',
+    tone: 'bg-terracota-dark text-white',
     rule: 'border-white/35',
   },
   {
@@ -240,7 +240,7 @@ const Formatos = () => (
           {formats.map((format) => (
             <li
               key={format.title}
-              className={`flex flex-col rounded-card p-5 shadow-soft transition-transform duration-300 hover:-translate-y-1 motion-reduce:hover:translate-y-0 md:min-h-full md:p-8 ${format.tone}`}
+              className={`flex flex-col rounded-card p-5 shadow-soft md:min-h-full md:p-8 ${format.tone}`}
             >
               <h3 className="font-heading text-[1.4rem] font-medium leading-snug text-inherit md:text-3xl">{format.title}</h3>
               <p className="mt-2.5 text-[15px] leading-relaxed md:mt-4 md:text-base">{format.text}</p>

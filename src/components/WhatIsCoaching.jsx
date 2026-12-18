@@ -1,172 +1,108 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { WHATSAPP_URL } from '../lib/site';
 
-const coachingModules = import.meta.glob(
-  '../../public/imagenes/quees*.{jpg,jpeg,png,webp}',
-  { eager: true, import: 'default', query: '?url' }
+const pillars = [
+  {
+    title: 'Una práctica de aprendizaje transformacional',
+    text: 'Se centra en cómo observamos e interpretamos la realidad, porque desde ahí decidimos y actuamos.',
+  },
+  {
+    title: 'Lenguaje, emociones y cuerpo',
+    text: 'Trabaja sobre los tres dominios que sostienen la forma en que nos relacionamos, coordinamos y lideramos.',
+  },
+  {
+    title: 'Nuevas formas de actuar y conversar',
+    text: 'Habilita acciones y conversaciones que antes no estaban disponibles, para la persona y para el equipo.',
+  },
+  {
+    title: 'No da respuestas',
+    text: 'El coaching no le dice a nadie qué hacer: ayuda a que cada persona y cada equipo generen sus propias respuestas.',
+  },
+];
+
+const notCoaching = [
+  'No es terapia',
+  'No es psicología',
+  'No es motivación ni consejos',
+  'No es para “arreglar” personas',
+];
+
+const roles = [
+  {
+    title: 'Coach',
+    text: 'Persona entrenada para acompañar procesos de aprendizaje y transformación. No da consejos: escucha, pregunta, refleja y respeta.',
+  },
+  {
+    title: 'Coachee',
+    text: 'La persona o el equipo que llega con un quiebre, una inquietud o un deseo de cambio. Es quien lidera su propio proceso.',
+  },
+];
+
+const Cross = () => (
+  <svg viewBox="0 0 24 24" className="mt-0.5 h-5 w-5 shrink-0 text-terracota-dark" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+    <path strokeLinecap="round" d="M7 7l10 10M17 7L7 17" />
+  </svg>
 );
 
-const toImageSrc = (src) => {
-  const value = String(src);
-  return value.includes('/public/imagenes/') ? value.replace('/public', '') : value;
-};
+const WhatIsCoaching = () => (
+  <section id="que-es-coaching" aria-labelledby="que-es-coaching-titulo" className="section-crema section-padding">
+    <div className="container-custom">
+      <header className="mx-auto max-w-3xl text-center">
+        <p className="eyebrow">Coaching ontológico</p>
+        <h2 id="que-es-coaching-titulo" className="mt-4 font-heading">¿Qué es coaching?</h2>
+        <p className="mt-5 text-base leading-relaxed text-tinta-soft md:text-lg">
+          Una práctica de aprendizaje que trabaja sobre cómo observamos, interpretamos y actuamos, en lo individual y en los equipos.
+        </p>
+      </header>
 
-const coachingImages = Object.entries(coachingModules)
-  .sort(([a], [b]) => a.localeCompare(b, 'es', { numeric: true }))
-  .map(([path, src], index) => ({
-    id: path,
-    src: toImageSrc(src),
-    alt: `Qué es coaching, imagen ${index + 1}`,
-  }));
+      <ul className="mt-10 grid grid-cols-1 gap-4 md:mt-14 md:grid-cols-2 md:gap-5 lg:grid-cols-4">
+        {pillars.map((item) => (
+          <li key={item.title} className="rounded-card border border-crema-dark bg-white p-6 shadow-soft md:p-7">
+            <span className="mb-4 block h-1 w-10 rounded-full bg-terracota md:mb-5" aria-hidden="true" />
+            <h3 className="font-heading text-xl font-medium leading-snug text-tinta md:text-[1.375rem]">{item.title}</h3>
+            <p className="mt-3 text-[15px] leading-relaxed text-tinta-soft">{item.text}</p>
+          </li>
+        ))}
+      </ul>
 
-const WhatIsCoaching = () => {
-  const [activeImage, setActiveImage] = useState(0);
-  const total = coachingImages.length;
-  const currentIndex = total === 0 ? 0 : Math.min(activeImage, total - 1);
-  const current = coachingImages[currentIndex];
-
-  const showPrevious = () => {
-    setActiveImage((prev) => (prev === 0 ? total - 1 : prev - 1));
-  };
-
-  const showNext = () => {
-    setActiveImage((prev) => (prev === total - 1 ? 0 : prev + 1));
-  };
-
-  return (
-    <section id="que-es-coaching" aria-labelledby="que-es-coaching-titulo" className="section-crema section-padding">
-      <div className="container-custom">
-        <header className="mx-auto mb-12 max-w-3xl text-center md:mb-16">
-          <p className="eyebrow">Coaching ontológico</p>
-          <h2 id="que-es-coaching-titulo" className="mt-4 font-heading">¿Qué es coaching?</h2>
-          <p className="mt-5 text-base leading-relaxed text-tinta-soft md:text-lg">
-            Descubrí cómo el coaching ontológico puede transformar tu manera de liderar, relacionarte y crecer
-          </p>
-        </header>
-
-        {total > 0 && (
-          <div>
-            <div className="hidden h-[600px] gap-2 lg:flex">
-              {coachingImages.map((image, index) => (
-                <button
-                  key={image.id}
-                  type="button"
-                  onClick={() => setActiveImage(index)}
-                  onMouseEnter={() => setActiveImage(index)}
-                  aria-label={image.alt}
-                  aria-pressed={currentIndex === index}
-                  className={`group relative h-full min-w-0 overflow-hidden rounded-[28px] shadow-soft transition-all duration-700 ${
-                    currentIndex === index ? 'flex-[4]' : 'flex-[0.5] hover:flex-[0.7]'
-                  }`}
-                >
-                  <img src={image.src} alt="" className="h-full w-full bg-papel object-contain" />
-                  <span
-                    className={`absolute inset-0 bg-bosque/45 transition-opacity duration-500 ${
-                      currentIndex === index ? 'opacity-0' : 'opacity-60 group-hover:opacity-40'
-                    }`}
-                  />
-                  {currentIndex !== index && (
-                    <span className="absolute inset-0 flex items-center justify-center opacity-0 transition-opacity duration-300 group-hover:opacity-100">
-                      <span className="rounded-full bg-papel px-5 py-2 text-sm font-semibold text-bosque shadow-soft">
-                        Click para ampliar
-                      </span>
-                    </span>
-                  )}
-                </button>
-              ))}
-            </div>
-
-            <div className="mt-8 hidden items-center justify-center gap-4 lg:flex">
-              <button
-                type="button"
-                onClick={showPrevious}
-                className="flex h-11 w-11 items-center justify-center rounded-full bg-bosque text-crema transition-colors hover:bg-bosque-dark"
-                aria-label="Imagen anterior"
-              >
-                <svg className="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M15 19l-7-7 7-7" />
-                </svg>
-              </button>
-              <p className="min-w-16 text-center text-sm font-semibold text-bosque" aria-live="polite">
-                {currentIndex + 1} / {total}
-              </p>
-              <button
-                type="button"
-                onClick={showNext}
-                className="flex h-11 w-11 items-center justify-center rounded-full bg-bosque text-crema transition-colors hover:bg-bosque-dark"
-                aria-label="Imagen siguiente"
-              >
-                <svg className="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M9 5l7 7-7 7" />
-                </svg>
-              </button>
-            </div>
-
-            <div className="lg:hidden">
-              <div className="overflow-hidden rounded-[28px] bg-papel shadow-soft">
-                <img src={current.src} alt={current.alt} className="h-auto w-full object-contain" />
-              </div>
-
-              <div className="mt-4 flex gap-2 overflow-x-auto pb-2 snap-x snap-mandatory">
-                {coachingImages.map((image, index) => (
-                  <button
-                    key={image.id}
-                    type="button"
-                    onClick={() => setActiveImage(index)}
-                    aria-label={image.alt}
-                    aria-pressed={currentIndex === index}
-                    className={`h-20 w-20 shrink-0 snap-center overflow-hidden rounded-xl transition-opacity sm:h-24 sm:w-24 ${
-                      currentIndex === index ? 'opacity-100 ring-2 ring-bosque' : 'opacity-60 hover:opacity-100'
-                    }`}
-                  >
-                    <img src={image.src} alt="" className="h-full w-full object-cover" />
-                  </button>
-                ))}
-              </div>
-
-              <div className="mt-6 flex items-center justify-center gap-4">
-                <button
-                  type="button"
-                  onClick={showPrevious}
-                  className="flex h-11 w-11 items-center justify-center rounded-full bg-bosque text-crema transition-colors hover:bg-bosque-dark"
-                  aria-label="Imagen anterior"
-                >
-                  <svg className="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M15 19l-7-7 7-7" />
-                  </svg>
-                </button>
-                <p className="min-w-16 text-center text-sm font-semibold text-bosque" aria-live="polite">
-                  {currentIndex + 1} / {total}
-                </p>
-                <button
-                  type="button"
-                  onClick={showNext}
-                  className="flex h-11 w-11 items-center justify-center rounded-full bg-bosque text-crema transition-colors hover:bg-bosque-dark"
-                  aria-label="Imagen siguiente"
-                >
-                  <svg className="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M9 5l7 7-7 7" />
-                  </svg>
-                </button>
-              </div>
-            </div>
-          </div>
-        )}
-
-        <div className="mx-auto mt-16 max-w-2xl border-t border-crema-dark pt-12 text-center md:mt-20">
-          <h3 className="font-heading text-2xl font-medium text-tinta md:text-3xl">Contanos tu desafío</h3>
-          <a
-            href={WHATSAPP_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="btn-primary mt-6"
-          >
-            Escribinos por WhatsApp
-          </a>
+      <div className="mt-5 grid gap-8 rounded-card bg-papel p-6 shadow-soft md:mt-6 md:p-10 lg:grid-cols-2 lg:items-center lg:gap-14">
+        <div>
+          <h3 className="font-heading text-2xl font-medium text-tinta md:text-3xl">Qué no es</h3>
+          <ul className="mt-5 space-y-3">
+            {notCoaching.map((item) => (
+              <li key={item} className="flex items-start gap-3 text-base text-tinta">
+                <Cross />
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
         </div>
+        <blockquote className="rounded-r-2xl border-l-4 border-terracota bg-crema px-5 py-5 md:px-7 md:py-6">
+          <p className="font-heading text-lg font-medium italic leading-snug text-tinta md:text-xl">
+            “Los coaches ontológicos no desarrollan una práctica terapéutica. Su competencia no está en el dominio de la terapia sino en el dominio del aprendizaje.”
+          </p>
+          <footer className="mt-3 text-sm font-medium text-tinta-soft">Rafael Echeverría</footer>
+        </blockquote>
       </div>
-    </section>
-  );
-};
+
+      <ul className="mt-5 grid grid-cols-1 gap-4 md:mt-6 md:grid-cols-2 md:gap-5">
+        {roles.map((item) => (
+          <li key={item.title} className="rounded-card bg-bosque p-6 text-crema md:p-8">
+            <h3 className="font-heading text-2xl font-medium text-crema md:text-3xl">{item.title}</h3>
+            <p className="mt-3 leading-relaxed text-crema/90">{item.text}</p>
+          </li>
+        ))}
+      </ul>
+
+      <div className="mx-auto mt-14 max-w-2xl border-t border-crema-dark pt-12 text-center md:mt-20">
+        <h3 className="font-heading text-2xl font-medium text-tinta md:text-3xl">Contanos tu desafío</h3>
+        <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="btn-primary mt-6">
+          Escribinos por WhatsApp
+          <span className="sr-only">, se abre en WhatsApp</span>
+        </a>
+      </div>
+    </div>
+  </section>
+);
 
 export default WhatIsCoaching;

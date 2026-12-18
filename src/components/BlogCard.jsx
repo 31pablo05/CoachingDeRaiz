@@ -9,14 +9,11 @@ const categoryLabels = {
   'desarrollo-personal': 'Desarrollo Personal',
 }
 
-const BlogCard = ({ post }) => {
+const BlogCard = ({ post, headingLevel = 2 }) => {
+  const Heading = headingLevel === 3 ? 'h3' : 'h2'
   const imageUrl = post.mainImage
-    ? urlFor(post.mainImage).width(500).height(500).url()
+    ? urlFor(post.mainImage).width(500).height(500).auto('format').url()
     : null
-
-  const date = new Date(post.publishedAt).toLocaleDateString('es-AR', {
-    year: 'numeric', month: 'long', day: 'numeric'
-  })
 
   return (
     <a
@@ -29,6 +26,10 @@ const BlogCard = ({ post }) => {
           <img
             src={imageUrl}
             alt={post.mainImage?.alt || post.title}
+            width="500"
+            height="500"
+            loading="lazy"
+            decoding="async"
             className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-700"
           />
         ) : (
@@ -45,9 +46,9 @@ const BlogCard = ({ post }) => {
           {categoryLabels[post.category] || post.category}
         </span>
 
-        <h2 className="mb-2 font-heading text-xl font-medium leading-snug text-tinta line-clamp-2 transition-colors duration-300 group-hover:text-terracota">
+        <Heading className="mb-2 font-heading text-xl font-medium leading-snug text-tinta line-clamp-2 transition-colors duration-300 group-hover:text-terracota-dark">
           {post.title}
-        </h2>
+        </Heading>
 
         <p className="flex-1 text-sm leading-relaxed text-tinta-soft line-clamp-3">
           {post.excerpt}

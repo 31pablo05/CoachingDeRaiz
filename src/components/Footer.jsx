@@ -7,7 +7,7 @@ const Footer = () => (
         <div>
           <a href="/#inicio" className="inline-flex items-center gap-3" aria-label="Coaching de Raíz, ir al inicio">
             <img
-              src="/logos/logocoaching.svg"
+              src="/logos/logo-112.webp"
               alt=""
               width="56"
               height="56"
@@ -21,7 +21,7 @@ const Footer = () => (
         </div>
 
         <nav aria-label="Secciones">
-          <h2 className="font-body text-xs font-semibold uppercase tracking-[0.16em]">Secciones</h2>
+          <p className="font-body text-xs font-semibold uppercase tracking-[0.16em]">Secciones</p>
           <ul className="mt-4 space-y-2.5">
             {NAV_LINKS.map((link) => (
               <li key={link.label}>
@@ -37,7 +37,7 @@ const Footer = () => (
         </nav>
 
         <div>
-          <h2 className="font-body text-xs font-semibold uppercase tracking-[0.16em]">Contacto</h2>
+          <p className="font-body text-xs font-semibold uppercase tracking-[0.16em]">Contacto</p>
           <ul className="mt-4 space-y-2.5 text-sm">
             <li>
               <a
@@ -67,12 +67,22 @@ const Footer = () => (
                 Instagram {CONTACT.instagramHandle}
               </a>
             </li>
+            <li>
+              <a
+                href={CONTACT.linkedinUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-gris-verdoso transition-colors hover:text-crema"
+              >
+                LinkedIn
+              </a>
+            </li>
           </ul>
         </div>
       </div>
 
       <div className="mt-12 flex flex-col gap-3 border-t border-crema/15 pt-6 text-sm md:flex-row md:items-center md:justify-between">
-        <p className="text-gris-verdoso">© 2026 Coaching de Raíz · Lucía Vallejo</p>
+        <p className="text-gris-verdoso">© {new Date().getFullYear()} Coaching de Raíz · Lucía Vallejo</p>
         <p className="text-gris-verdoso flex flex-wrap items-center gap-2 pr-20">
           <span>Desarrollado con</span>
           <svg className="h-4 w-4 text-red-400" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">

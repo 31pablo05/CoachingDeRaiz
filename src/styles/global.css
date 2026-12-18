@@ -153,8 +153,9 @@
   /* ----------------------------------------------------------
      Eyebrow (etiqueta de sección)
      ---------------------------------------------------------- */
+  /* Terracota oscuro: el terracota normal no llega al contraste mínimo en texto chico */
   .eyebrow {
-    @apply inline-block text-terracota font-bold uppercase text-xs md:text-sm;
+    @apply inline-block text-terracota-dark font-bold uppercase text-xs md:text-sm;
     letter-spacing: 0.14em;
   }
 
@@ -162,11 +163,11 @@
      Botones
      ---------------------------------------------------------- */
   .btn-primary {
-    @apply inline-flex items-center justify-center gap-2 rounded-full bg-terracota text-white font-semibold py-3 px-6 transition-all duration-300;
-    box-shadow: 0 12px 24px -8px rgb(var(--color-terracota) / 0.45);
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-terracota-dark text-white font-semibold py-3 px-6 transition-all duration-300;
+    box-shadow: 0 12px 24px -8px rgb(var(--color-terracota-dark) / 0.45);
   }
   .btn-primary:hover {
-    @apply bg-terracota-dark;
+    background-color: #8C4418;
     transform: translateY(-2px);
   }
 
@@ -650,4 +651,27 @@ main {
 /* La navbar fija no debe tapar el título al llegar por ancla */
 section[id] {
   scroll-margin-top: 5.5rem;
+}
+
+/* Hero en notebooks de poca altura (ej. 1366x768): que entren título, bullets y botones sin scrollear */
+@media (min-width: 1024px) and (max-height: 820px) {
+  .hero-copy {
+    padding-top: 1.25rem;
+    padding-bottom: 1.25rem;
+  }
+  .hero-copy h1 {
+    font-size: 3.5rem;
+    margin-top: 0.75rem;
+  }
+  .hero-copy .hero-sub {
+    margin-top: 1rem;
+    font-size: 1.25rem;
+  }
+  .hero-copy ul {
+    margin-top: 1.25rem;
+    padding-top: 1.25rem;
+  }
+  .hero-copy .hero-ctas {
+    margin-top: 1.5rem;
+  }
 }

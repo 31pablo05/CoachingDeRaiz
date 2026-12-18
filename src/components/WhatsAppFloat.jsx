@@ -15,12 +15,16 @@ const WhatsAppFloat = () => {
     return () => clearTimeout(timer);
   }, []);
 
-  // El Hero ya tiene su propio CTA de WhatsApp: el flotante se oculta mientras se ve para no tapar los botones
+  // El Hero ya tiene sus botones de contacto: el flotante se oculta solo mientras esos botones están en pantalla.
+  // (En mobile el hero mide casi dos pantallas: si se ocultara durante todo el hero, al entrar no habría ningún CTA visible.)
   useEffect(() => {
-    const hero = document.getElementById('inicio');
-    if (!hero) return undefined;
+    const ctas = document.getElementById('hero-ctas');
+    if (!ctas) return undefined;
 
-    const update = () => setHeroInView(hero.getBoundingClientRect().bottom > 0);
+    const update = () => {
+      const rect = ctas.getBoundingClientRect();
+      setHeroInView(rect.top < window.innerHeight && rect.bottom > 0);
+    };
     update();
     window.addEventListener('scroll', update, { passive: true });
     window.addEventListener('resize', update);

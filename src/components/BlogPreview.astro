@@ -1,0 +1,37 @@
+---
+// Bloque "Del blog" de la home: los 3 artículos más recientes de Sanity.
+// Si Sanity no responde o no hay posts, el bloque no se muestra.
+import BlogCard from './BlogCard.jsx';
+import { sanityClient } from '../lib/sanity';
+import { LATEST_POSTS_QUERY } from '../lib/queries';
+
+let posts = [];
+try {
+  posts = (await sanityClient.fetch(LATEST_POSTS_QUERY)) ?? [];
+} catch (e) {
+  console.error('Bloque Del blog: no se pudieron traer los posts', e);
+}
+---
+
+{posts.length > 0 && (
+  <section id="blog" aria-labelledby="blog-home-titulo" class="section-papel section-padding">
+    <div class="container-custom">
+      <header class="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+        <div class="max-w-2xl">
+          <p class="eyebrow">Blog</p>
+          <h2 id="blog-home-titulo" class="mt-3 font-heading md:mt-4">Reflexiones para líderes y equipos</h2>
+        </div>
+        <a href="/blog/" class="inline-flex shrink-0 items-center gap-2 font-semibold text-terracota-dark underline-offset-4 hover:underline">
+          Ver todos los artículos <span aria-hidden="true">→</span>
+        </a>
+      </header>
+      <div class="mt-10 grid gap-6 sm:grid-cols-2 md:mt-12 lg:grid-cols-3">
+        {posts.map((post, index) => (
+          <div class={index === 2 ? 'hidden lg:block' : ''}>
+            <BlogCard post={post} headingLevel={3} />
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+)}

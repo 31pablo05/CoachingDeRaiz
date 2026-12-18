@@ -26,9 +26,11 @@ if (!post) {
   return Astro.redirect('/blog/');
 }
 
+// Imagen para compartir: JPG 1200x630 (LinkedIn y WhatsApp no siempre aceptan WebP)
 const imageUrl = post.mainImage
-  ? urlFor(post.mainImage).width(1200).height(630).url()
-  : '/imagenes/og-image.jpg';
+  ? urlFor(post.mainImage).width(1200).height(630).format('jpg').quality(85).url()
+  : '/og-image.jpg';
+const schemaImage = imageUrl.startsWith('http') ? imageUrl : `https://www.coachingderaiz.com${imageUrl}`;
 
 const date = new Date(post.publishedAt).toLocaleDateString('es-AR', {
   year: 'numeric', month: 'long', day: 'numeric'
@@ -47,18 +49,24 @@ const schema = {
   "@type": "BlogPosting",
   "headline": post.seoTitle || post.title,
   "description": post.seoDescription || post.excerpt,
-  "image": imageUrl,
+  "image": schemaImage,
   "author": {
     "@type": "Person",
     "name": "Lucía Vallejo",
-    "url": "https://www.coachingderaiz.com/sobre-mi/"
+    "url": "https://www.coachingderaiz.com/#sobre-mi"
   },
   "publisher": {
     "@type": "Organization",
     "name": "Coaching de Raíz",
-    "url": "https://www.coachingderaiz.com"
+    "url": "https://www.coachingderaiz.com",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://www.coachingderaiz.com/logos/logo.png"
+    }
   },
   "datePublished": post.publishedAt,
+  "dateModified": post._updatedAt || post.publishedAt,
+  "mainEntityOfPage": `https://www.coachingderaiz.com/blog/${slug}/`,
   "url": `https://www.coachingderaiz.com/blog/${slug}/`
 };
 ---
@@ -84,8 +92,11 @@ const schema = {
             <div class="w-full shrink-0 md:w-64 lg:w-72">
               <div class="aspect-[3/4] overflow-hidden rounded-[28px] shadow-soft">
                 <img
-                  src={urlFor(post.mainImage).width(400).height(530).url()}
+                  src={urlFor(post.mainImage).width(400).height(530).auto('format').url()}
                   alt={post.mainImage?.alt || post.title}
+                  width="400"
+                  height="530"
+                  fetchpriority="high"
                   class="h-full w-full object-cover object-top"
                 />
               </div>
@@ -134,8 +145,8 @@ const schema = {
           prose-blockquote:bg-crema prose-blockquote:py-2 prose-blockquote:px-4 prose-blockquote:rounded-r-lg
           prose-blockquote:text-tinta prose-blockquote:not-italic
           prose-img:rounded-[28px] prose-img:shadow-soft
-          prose-a:text-terracota prose-a:underline">
-          {post.body && <PortableText value={post.body} client:load />}
+          prose-a:text-terracota-dark prose-a:underline">
+          {post.body && <PortableText value={post.body} />}
         </div>
 
       </div>
@@ -143,7 +154,7 @@ const schema = {
       <div class="mt-8">
         <a
           href="/blog/"
-          class="text-sm font-semibold text-terracota underline-offset-4 hover:underline"
+          class="text-sm font-semibold text-terracota-dark underline-offset-4 hover:underline"
         >
           ← Volver al blog
         </a>
@@ -168,6 +179,6 @@ const schema = {
     </section>
 
   </main>
-  <Footer client:load />
+  <Footer />
   <WhatsAppFloat client:load />
 </BaseLayout>

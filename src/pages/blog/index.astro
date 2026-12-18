@@ -73,7 +73,7 @@ const schema = {
       {!error && posts.length > 0 && (
         <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {posts.map(post => (
-            <BlogCard post={post} client:load />
+            <BlogCard post={post} />
           ))}
         </div>
       )}
@@ -100,6 +100,6 @@ const schema = {
     </section>
 
   </main>
-  <Footer client:load />
+  <Footer />
   <WhatsAppFloat client:load />
 </BaseLayout>
